@@ -109,35 +109,36 @@
                         </span>
                     </div>
 
-                    <!-- Visor Principal -->
-                    <div class="relative aspect-[4/3.6] w-full rounded-2xl bg-white border border-white/15 flex items-center justify-center overflow-hidden shadow-inner">
-                        <img id="heroMainImg" data-img-key="hero" alt="Cámara EZVIZ H3c 3K instalada en exterior con vista desde la app EZVIZ"
-                             class="w-full h-full object-contain transition-opacity duration-200">
+                    <!-- Carrusel de escenarios de uso; los espacios visuales quedan listos para imágenes. -->
+                    <div id="heroScenarioVisual" class="hero-scenario-visual relative aspect-square w-full rounded-2xl border border-white/15 flex flex-col items-center justify-center overflow-hidden p-2 sm:p-3 text-center" data-image-slot="hogares" aria-live="polite">
+                        <img id="heroScenarioImage" data-img-key="escenarioHogar" alt="Cámara EZVIZ H3c 3K instalada en el exterior de una vivienda" class="hero-scenario-image w-full h-full rounded-xl object-contain">
+                        <button id="heroScenarioOpen" type="button" onclick="abrirEscenarioFullscreen()" aria-label="Ampliar imagen de hogares" class="hero-scenario-open">
+                            <span aria-hidden="true" class="scenario-zoom-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/><path d="M8 8h8v8H8z"/></svg>
+                            </span>
+                            <span class="sr-only">Ampliar imagen</span>
+                        </button>
+                        <div class="hero-scenario-caption absolute inset-x-3 bottom-3 rounded-xl border border-white/15 bg-sec-obsidian/65 px-3 py-2.5 text-left backdrop-blur-sm sm:inset-x-4 sm:bottom-4">
+                            <h2 id="heroScenarioTitle" class="text-lg sm:text-xl font-extrabold text-white">Hogares</h2>
+                            <p id="heroScenarioDescription" class="mt-0.5 text-xs sm:text-sm leading-snug text-slate-200">Vigila entradas, patios y perímetros exteriores con alertas de movimiento de personas y vehículos.</p>
+                        </div>
                     </div>
 
-                    <!-- Galería Miniatura Interactiva (14.webp, 11.webp, 4.webp) -->
-                    <div class="mt-3.5 grid grid-cols-3 gap-2.5">
-                        <button type="button" onclick="seleccionarImagenHero('hero', this)" aria-label="Ver cámara instalada en exterior con app EZVIZ"
-                                class="hero-thumb group relative h-16 sm:h-20 rounded-xl bg-white border-2 border-sec-sky overflow-hidden p-1 cursor-pointer transition-all">
-                            <img data-img-key="hero" alt="Vista general EZVIZ H3c 3K"
-                                 class="w-full h-full object-contain">
-                            <span class="absolute bottom-1 inset-x-1 bg-sec-obsidian/80 text-white text-[10px] font-bold rounded px-1 py-0.5 truncate">Exterior + app</span>
+                    <div class="hero-scenario-list mt-3.5 grid grid-cols-3 gap-2.5" role="group" aria-label="Sectores de uso de la cámara">
+                        <button type="button" onclick="seleccionarEscenarioHero(0, this)" aria-pressed="true" aria-label="Ver escenario de hogares" class="hero-thumb hero-scenario-button relative h-24 sm:h-28 rounded-xl border-2 border-sec-sky bg-slate-900 p-1 text-left text-white transition-all">
+                            <img data-img-key="escenarioHogar" alt="Vivienda con cámara EZVIZ H3c 3K" class="hero-scenario-thumb h-full w-full rounded-lg object-contain">
+                            <span class="absolute inset-x-1 bottom-1 rounded bg-sec-obsidian/85 px-1 py-0.5 text-center text-[10px] sm:text-xs font-extrabold">Hogares</span>
                         </button>
-
-                        <button type="button" onclick="seleccionarImagenHero('lente', this)" aria-label="Ver lente de 2.8 mm F1.6"
-                                class="hero-thumb group relative h-16 sm:h-20 rounded-xl bg-white border-2 border-transparent opacity-80 hover:opacity-100 overflow-hidden p-1 cursor-pointer transition-all">
-                            <img data-img-key="lente" alt="Lente 2.8mm F1.6 ángulo 103 grados"
-                                 class="w-full h-full object-contain">
-                            <span class="absolute bottom-1 inset-x-1 bg-sec-obsidian/80 text-white text-[10px] font-bold rounded px-1 py-0.5 truncate">Lente 2.8mm</span>
+                        <button type="button" onclick="seleccionarEscenarioHero(1, this)" aria-pressed="false" aria-label="Ver escenario de negocios" class="hero-thumb hero-scenario-button relative h-24 sm:h-28 rounded-xl border-2 border-transparent bg-slate-900 p-1 text-left text-white opacity-80 transition-all hover:opacity-100">
+                            <img data-img-key="escenarioNegocio" alt="Tienda con cámara EZVIZ H3c 3K" class="hero-scenario-thumb h-full w-full rounded-lg object-contain">
+                            <span class="absolute inset-x-1 bottom-1 rounded bg-sec-obsidian/85 px-1 py-0.5 text-center text-[10px] sm:text-xs font-extrabold">Negocios</span>
                         </button>
-
-                        <button type="button" onclick="seleccionarImagenHero('macroLente', this)" aria-label="Ver detalle macro del lente"
-                                class="hero-thumb group relative h-16 sm:h-20 rounded-xl bg-slate-900 border-2 border-transparent opacity-80 hover:opacity-100 overflow-hidden p-1 cursor-pointer transition-all">
-                            <img data-img-key="macroLente" alt="Primer plano del lente 3K"
-                                 class="w-full h-full object-cover rounded-lg">
-                            <span class="absolute bottom-1 inset-x-1 bg-sec-obsidian/80 text-white text-[10px] font-bold rounded px-1 py-0.5 truncate">Óptica 5MP</span>
+                        <button type="button" onclick="seleccionarEscenarioHero(2, this)" aria-pressed="false" aria-label="Ver escenario de accesos vehiculares" class="hero-thumb hero-scenario-button relative h-24 sm:h-28 rounded-xl border-2 border-transparent bg-slate-900 p-1 text-left text-white opacity-80 transition-all hover:opacity-100">
+                            <img data-img-key="escenarioAccesoVehicular" alt="Acceso vehicular con cámara EZVIZ H3c 3K" class="hero-scenario-thumb h-full w-full rounded-lg object-contain">
+                            <span class="absolute inset-x-1 bottom-1 rounded bg-sec-obsidian/85 px-1 py-0.5 text-center text-[9px] sm:text-xs font-extrabold">Accesos vehiculares</span>
                         </button>
                     </div>
+                    <p class="mt-3 text-[11px] leading-relaxed text-slate-400">La H3c 3K detecta formas humanas y vehículos. No incluye análisis especializado de placas, incendios, peleas o elementos de protección.</p>
                 </div>
             </div>
 
@@ -1215,6 +1216,22 @@
             </button>
         </div>
     </div>
+
+    <dialog id="heroScenarioDialog" class="scenario-lightbox" aria-labelledby="heroScenarioDialogTitle" aria-describedby="heroScenarioDialogDescription">
+        <div class="scenario-lightbox-content">
+            <button type="button" class="scenario-lightbox-close" onclick="cerrarEscenarioFullscreen()" aria-label="Cerrar imagen ampliada">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="m6 6 12 12M18 6 6 18"/></svg>
+            </button>
+            <picture class="scenario-lightbox-picture">
+                <source id="heroScenarioFullscreenPanorama" media="(min-width: 768px) and (min-height: 501px)">
+                <img id="heroScenarioFullscreenImage" alt="" class="scenario-lightbox-image">
+            </picture>
+            <div class="scenario-lightbox-caption">
+                <h2 id="heroScenarioDialogTitle" class="text-xl sm:text-2xl font-extrabold text-white"></h2>
+                <p id="heroScenarioDialogDescription" class="mt-1 text-sm sm:text-base text-slate-200"></p>
+            </div>
+        </div>
+    </dialog>
 
     <script src="script.js"></script>
 </body>

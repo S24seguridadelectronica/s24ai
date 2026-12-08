@@ -35,6 +35,7 @@ const CONFIGURACION_H3C = {
     precioUnitario: 228000,
     whatsappNumero: "573046615865",
     rutaBaseImagenes: "imagenes/1080x1350 h3c/",
+    rutaImagenesPanoramicas: "imagenes/imagenes_panoramicas/",
     imagenes: {
         hero: "3.webp",
         lente: "11.webp",
@@ -44,6 +45,14 @@ const CONFIGURACION_H3C = {
         altavoz: "8.webp",
         microSd: "9.webp",
         wifi: "13.webp",
-        instalacionFinal: "14.webp"
+        instalacionFinal: "14.webp",
+        escenarioHogar: "hogarreel.webp",
+        escenarioNegocio: "tiendareel.webp",
+        escenarioAccesoVehicular: "entrada parqueaderoreel.webp"
+    },
+    imagenesPanoramicas: {
+        escenarioHogar: "hogar.webp",
+        escenarioNegocio: "tienda.webp",
+        escenarioAccesoVehicular: "entrada parqueadero.webp"
     }
 };

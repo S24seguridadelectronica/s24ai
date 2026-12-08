@@ -30,27 +30,79 @@ let cantidadActual = 1;
                     img.src = CONFIGURACION_H3C.rutaBaseImagenes + archivo;
                 }
             });
+
+            document.getElementById("heroScenarioDialog").addEventListener("click", (event) => {
+                if (event.target === event.currentTarget) {
+                    cerrarEscenarioFullscreen();
+                }
+            });
         });
 
-        // Cambiar imagen principal en la galería del Hero
-        function seleccionarImagenHero(key, botonSeleccionado) {
-            const mainImg = document.getElementById("heroMainImg");
-            const archivo = CONFIGURACION_H3C.imagenes[key];
-            if (!archivo) return;
+        // Escenarios ilustrativos del carrusel; cada espacio acepta una imagen posteriormente.
+        const escenariosHero = [
+            { clave: "hogares", imagen: "escenarioHogar", panoramica: "escenarioHogar", titulo: "Hogares", descripcion: "Vigila entradas, patios y perímetros exteriores con alertas de movimiento de personas y vehículos.", alt: "Cámara EZVIZ H3c 3K instalada en el exterior de una vivienda" },
+            { clave: "negocios", imagen: "escenarioNegocio", panoramica: "escenarioNegocio", titulo: "Negocios", descripcion: "Apoya la vigilancia de la entrada o fachada exterior de tiendas y pequeños locales, con alertas de personas y vehículos.", alt: "Cámara EZVIZ H3c 3K instalada en la fachada de una tienda" },
+            { clave: "accesos-vehiculares", imagen: "escenarioAccesoVehicular", panoramica: "escenarioAccesoVehicular", titulo: "Accesos vehiculares", descripcion: "Observa entradas de vehículos y parqueaderos privados; no reconoce placas ni analiza el tráfico.", alt: "Cámara EZVIZ H3c 3K instalada junto al acceso vehicular de una vivienda" }
+        ];
 
-            mainImg.style.opacity = "0.5";
-            setTimeout(() => {
-                mainImg.onerror = () => aplicarFallbackImagen(mainImg, mainImg.alt);
-                mainImg.src = CONFIGURACION_H3C.rutaBaseImagenes + archivo;
-                mainImg.style.opacity = "1";
-            }, 120);
+        function seleccionarEscenarioHero(indice, botonSeleccionado) {
+            const escenario = escenariosHero[indice];
+            if (!escenario) return;
 
-            document.querySelectorAll(".hero-thumb").forEach(btn => {
-                btn.classList.remove("border-sec-sky", "opacity-100");
-                btn.classList.add("border-transparent", "opacity-80");
+            document.getElementById("heroScenarioTitle").textContent = escenario.titulo;
+            document.getElementById("heroScenarioDescription").textContent = escenario.descripcion;
+            document.getElementById("heroScenarioVisual").dataset.imageSlot = escenario.clave;
+            const imagen = document.getElementById("heroScenarioImage");
+            const archivo = CONFIGURACION_H3C.imagenes[escenario.imagen];
+            document.getElementById("heroScenarioOpen").setAttribute("aria-label", `Ampliar imagen de ${escenario.titulo.toLowerCase()}`);
+            if (archivo) {
+                imagen.alt = escenario.alt;
+                imagen.onerror = () => aplicarFallbackImagen(imagen, escenario.titulo);
+                imagen.src = CONFIGURACION_H3C.rutaBaseImagenes + archivo;
+            }
+            document.querySelectorAll(".hero-scenario-button").forEach((boton) => {
+                const activo = boton === botonSeleccionado;
+                boton.setAttribute("aria-pressed", String(activo));
+                boton.classList.toggle("border-sec-sky", activo);
+                boton.classList.toggle("border-transparent", !activo);
+                boton.classList.toggle("opacity-80", !activo);
+                boton.classList.toggle("opacity-100", activo);
             });
-            botonSeleccionado.classList.remove("border-transparent", "opacity-80");
-            botonSeleccionado.classList.add("border-sec-sky", "opacity-100");
+        }
+
+        function abrirEscenarioFullscreen() {
+            const clave = document.getElementById("heroScenarioVisual").dataset.imageSlot;
+            const escenario = escenariosHero.find(item => item.clave === clave);
+            if (!escenario) return;
+
+            const dialogo = document.getElementById("heroScenarioDialog");
+            const imagen = document.getElementById("heroScenarioFullscreenImage");
+            const panorama = document.getElementById("heroScenarioFullscreenPanorama");
+            const archivoMovil = CONFIGURACION_H3C.imagenes[escenario.imagen];
+            const archivoPanoramico = CONFIGURACION_H3C.imagenesPanoramicas[escenario.panoramica];
+
+            document.getElementById("heroScenarioDialogTitle").textContent = escenario.titulo;
+            document.getElementById("heroScenarioDialogDescription").textContent = escenario.descripcion;
+            imagen.alt = escenario.alt;
+            imagen.onerror = () => {
+                panorama.removeAttribute("srcset");
+                aplicarFallbackImagen(imagen, escenario.titulo);
+            };
+            if (archivoPanoramico) {
+                panorama.srcset = encodeURI(CONFIGURACION_H3C.rutaImagenesPanoramicas + archivoPanoramico);
+            } else {
+                panorama.removeAttribute("srcset");
+            }
+            if (archivoMovil) {
+                imagen.src = CONFIGURACION_H3C.rutaBaseImagenes + archivoMovil;
+            }
+
+            if (!dialogo.open) dialogo.showModal();
+        }
+
+        function cerrarEscenarioFullscreen() {
+            const dialogo = document.getElementById("heroScenarioDialog");
+            if (dialogo.open) dialogo.close();
         }
 
         // Selector de cantidad en la sección de oferta
