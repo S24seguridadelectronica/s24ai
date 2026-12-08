@@ -1,0 +1,168 @@
+/* ================================================================
+   1. H6c page components
+   ================================================================ */
+details > summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+details > summary::-webkit-details-marker {
+    display: none;
+}
+
+details[open] summary .faq-plus {
+    transform: rotate(45deg);
+}
+
+.bg-tech-grid-cyan {
+    background-image: radial-gradient(rgba(6, 182, 212, 0.16) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+@keyframes pulse-ring-cyan {
+    0% { transform: scale(0.95); opacity: 0.9; }
+    70% { transform: scale(1.45); opacity: 0; }
+    100% { transform: scale(1.45); opacity: 0; }
+}
+
+.live-dot-cyan::before {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background-color: #06B6D4;
+    content: '';
+    animation: pulse-ring-cyan 1.8s infinite;
+}
+
+/* ================================================================
+   2. Focus, fixed controls, and reduced motion
+   ================================================================ */
+:focus-visible {
+    outline: 3px solid #0891B2;
+    outline-offset: 3px;
+}
+
+.fixed.bottom-0.inset-x-0 {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}
+
+body.pb-24 {
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+    body.pb-24 {
+        padding-bottom: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html:root {
+        scroll-behavior: auto;
+    }
+
+    html body *,
+    html body *::before,
+    html body *::after,
+    html body .transition-all,
+    html body .transition-transform,
+    html body .live-dot-cyan::before {
+        animation-duration: 0.01ms;
+        animation-iteration-count: 1;
+        transition-duration: 0.01ms;
+    }
+}
+
+/* ================================================================
+   3. Responsive header and Redmi 406px viewport
+   ================================================================ */
+@media (max-width: 359px) {
+    header > div {
+        gap: 0.4rem;
+    }
+
+    header > div > a:first-child {
+        gap: 0.4rem;
+    }
+
+    header > div > a:first-child span {
+        font-size: 0.78rem;
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+    header nav.hidden {
+        display: none;
+    }
+}
+
+@media (min-width: 1280px) {
+    header > div {
+        position: relative;
+        flex-wrap: wrap;
+        row-gap: 0.25rem;
+    }
+
+    header nav.hidden {
+        position: static;
+        order: 3;
+        flex: 1 0 100%;
+        width: 100%;
+        max-width: 100%;
+        transform: none;
+        justify-content: center;
+        gap: 1.25rem;
+        white-space: nowrap;
+    }
+
+    header > div > div:last-child {
+        order: 2;
+        margin-left: auto;
+    }
+
+    html {
+        scroll-padding-top: 8rem;
+    }
+
+    section[id] {
+        scroll-margin-top: 8rem;
+    }
+}
+
+@media screen and (max-width: 430px) {
+    html {
+        scroll-padding-top: 4.5rem;
+    }
+
+    section[id] {
+        scroll-margin-top: 4.5rem;
+    }
+
+    .fixed.bottom-0.inset-x-0 {
+        padding-right: max(1rem, env(safe-area-inset-right, 0px));
+        padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+        padding-left: max(1rem, env(safe-area-inset-left, 0px));
+    }
+
+    .fixed.bottom-0.inset-x-0 > div {
+        min-width: 0;
+        gap: 0.5rem;
+    }
+
+    .fixed.bottom-0.inset-x-0 > div > div:first-child {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .fixed.bottom-0.inset-x-0 button {
+        min-width: 44px;
+        min-height: 44px;
+        padding-right: 0.875rem;
+        padding-left: 0.875rem;
+        flex: 0 0 auto;
+    }
+
+    .fixed.bottom-20.right-4 {
+        bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+    }
+}

@@ -1,74 +1,49 @@
-/*
- * Para editar este proyecto, cambia aquí las rutas de las fotos, las tallas y sus medidas,
- * además de los textos de envío y cambios. Las fotos están en la carpeta imagenes/.
- */
-
-/**
-         * ===================================================================
-         * PANEL DE CONFIGURACIÓN CENTRAL DE CALZADO YERDANA
-         * Edita aquí tus fotografías reales, tallas disponibles, tiempos de
-         * envío y políticas sin tener que modificar el diseño de la página.
-         * ===================================================================
-         */
-        const CONFIGURACION_YERDANA = {
-            marca: "Calzado Yerdana",
-            producto: "Mocasín Siena",
-            precioUnitario: 130000,
-            whatsappNumero: "573157780990", // Número oficial con indicativo de Colombia (+57)
-
-            // 1. COLORES Y RUTAS DE FOTOGRAFÍAS REALES
-            // Reemplaza `imagen: null` por la ruta de cada foto real (ej: "fotos/mocasin-siena-negro.jpg")
-            colores: [
-                {
-                    id: "rojo",
-                    nombre: "Rojo",
-                    hex: "#B91C1C",
-                    imagen: "imagenes/1080x1350/mocasin-siena-rojo.jpg" // Fotografía real cargada
-                },
-                {
-                    id: "negro",
-                    nombre: "Negro",
-                    hex: "#1C1917",
-                    imagen: "imagenes/1080x1350/mocasin-siena-negro.jpg" // <-- Pegar aquí ruta de foto real en Negro
-                },
-                {
-                    id: "beis",
-                    nombre: "Beis",
-                    hex: "#D6C3A5",
-                    imagen: "imagenes/1080x1350/mocasin-siena-beis.jpg" // <-- Pegar aquí ruta de foto real en Beis
-                },
-                {
-                    id: "azul",
-                    nombre: "Azul",
-                    hex: "#1E3A8A",
-                    imagen: "imagenes/1080x1350/mocasin-siena-azul.jpg" // <-- Pegar aquí ruta de foto real en Azul
-                },
-                {
-                    id: "gris",
-                    nombre: "Gris",
-                    hex: "#78716C",
-                    imagen: "imagenes/1080x1350/mocasin-siena-gris.jpg" // <-- Pegar aquí ruta de foto real en Gris
-                },
-                {
-                    id: "rosado",
-                    nombre: "Rosado",
-                    hex: "#E8A5B8",
-                    imagen: "imagenes/1080x1350/mocasin-siena-rosado.jpg" // <-- Pegar aquí ruta de foto real en Rosado
+window.tailwind = window.tailwind || {};
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sec: {
+                            obsidian: '#0B1120',
+                            navy: '#0F172A',
+                            slateDark: '#1E293B',
+                            light: '#F8FAFC',
+                            border: '#E2E8F0',
+                            muted: '#475569',
+                            blue: '#0284C7',
+                            sky: '#0EA5E9',
+                            emerald: '#10B981',
+                            emeraldDark: '#059669'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'tech': '0 20px 45px -12px rgba(11, 17, 32, 0.14)',
+                        'glow': '0 0 38px rgba(14, 165, 233, 0.25)',
+                        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05)'
+                    }
                 }
-            ],
+            }
+        }
 
-            // 2. TALLAS DISPONIBLES Y MEDIDAS EN CM
-            // Completa la propiedad `cm` con las medidas exactas de la horma de fábrica
-            tallas: [
-                { numero: "35", cm: "[Completar medida en cm]" },
-                { numero: "36", cm: "[Completar medida en cm]" },
-                { numero: "37", cm: "[Completar medida en cm]" },
-                { numero: "38", cm: "[Completar medida en cm]" },
-                { numero: "39", cm: "[Completar medida en cm]" },
-                { numero: "40", cm: "[Completar medida en cm]" }
-            ],
-
-            // 3. TEXTOS EDITABLES PARA PREGUNTAS FRECUENTES
-            tiempoEnvioTexto: "[Completar aquí los tiempos estimados de entrega según ciudad principal o municipio en Colombia].",
-            politicaCambiosTexto: "[Completar aquí las condiciones y plazos para cambio de talla en Calzado Yerdana]."
-        };
+/** Datos comerciales y rutas de imágenes de la landing EZVIZ H3c 3K. */
+const CONFIGURACION_H3C = {
+    producto: "Cámara de Seguridad EZVIZ H3c 3K",
+    modelo: "CS-H3c-R100-1J5WKFL",
+    precioUnitario: 228000,
+    whatsappNumero: "573046615865",
+    rutaBaseImagenes: "imagenes/1080x1350 h3c/",
+    imagenes: {
+        hero: "3.webp",
+        lente: "11.webp",
+        macroLente: "4.webp",
+        visionNocturna: "12.webp",
+        estructura: "10.webp",
+        altavoz: "8.webp",
+        microSd: "9.webp",
+        wifi: "13.webp",
+        instalacionFinal: "14.webp"
+    }
+};

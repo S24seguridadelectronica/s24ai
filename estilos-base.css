@@ -1,0 +1,61 @@
+/* ================================================================
+   Base compartida para todas las landings EZVIZ
+   ================================================================ */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-width: 280px;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    min-width: 280px;
+    margin: 0;
+    overflow-x: hidden;
+    overflow-x: clip;
+    background: #fff;
+    color: #0F172A;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+main,
+section,
+header,
+footer,
+section > div,
+section > div > div {
+    min-width: 0;
+}
+
+img,
+svg,
+video,
+canvas {
+    max-width: 100%;
+}
+
+button {
+    min-width: 44px;
+    min-height: 44px;
+    touch-action: manipulation;
+}
+
+a,
+button,
+summary {
+    -webkit-tap-highlight-color: transparent;
+}
+
+section[id] {
+    scroll-margin-top: 5rem;
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
