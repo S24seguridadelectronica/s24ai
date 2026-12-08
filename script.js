@@ -27,7 +27,7 @@ let cantidadActual = 1;
                 const archivo = CONFIGURACION_H3C.imagenes[key];
                 if (archivo) {
                     img.onerror = () => aplicarFallbackImagen(img, img.alt);
-                    img.src = CONFIGURACION_H3C.rutaBaseImagenes + archivo;
+                    img.src = encodeURI(CONFIGURACION_H3C.rutaBaseImagenes + archivo);
                 }
             });
 
@@ -58,7 +58,7 @@ let cantidadActual = 1;
             if (archivo) {
                 imagen.alt = escenario.alt;
                 imagen.onerror = () => aplicarFallbackImagen(imagen, escenario.titulo);
-                imagen.src = CONFIGURACION_H3C.rutaBaseImagenes + archivo;
+                imagen.src = encodeURI(CONFIGURACION_H3C.rutaBaseImagenes + archivo);
             }
             document.querySelectorAll(".hero-scenario-button").forEach((boton) => {
                 const activo = boton === botonSeleccionado;
@@ -94,7 +94,7 @@ let cantidadActual = 1;
                 panorama.removeAttribute("srcset");
             }
             if (archivoMovil) {
-                imagen.src = CONFIGURACION_H3C.rutaBaseImagenes + archivoMovil;
+                imagen.src = encodeURI(CONFIGURACION_H3C.rutaBaseImagenes + archivoMovil);
             }
 
             if (!dialogo.open) dialogo.showModal();
